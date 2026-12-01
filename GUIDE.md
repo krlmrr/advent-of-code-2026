@@ -35,38 +35,44 @@ Run it from the project folder, because that's where it looks for
 use std::fs;
 
 fn main() {
-    let input = fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt");
+    let puzzle_input = load_puzzle_input();
 
-    println!("Part 1: {}", part_one(&input));
-    println!("Part 2: {}", part_two(&input));
+    println!("Part 1: {}", solve_part_one(&puzzle_input));
+    println!("Part 2: {}", solve_part_two(&puzzle_input));
 }
 
-fn part_one(input: &str) -> u64 {
-    input.lines().count() as u64
+fn load_puzzle_input() -> String {
+    fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt")
 }
 
-fn part_two(input: &str) -> u64 {
-    input.lines().count() as u64
+fn solve_part_one(puzzle_input: &str) -> u64 {
+    todo!("solve part one using puzzle_input")
+}
+
+fn solve_part_two(puzzle_input: &str) -> u64 {
+    todo!("solve part two using puzzle_input")
 }
 ```
 
-**`main`** is where every Rust program starts. Here it does three things:
+Read it top to bottom:
 
-1. `fs::read_to_string(...)` reads the whole input file into one `String`.
-   `.expect(...)` stops the program with that message if the file is missing.
-2. It calls `part_one`, passing the input, and prints what comes back.
-3. It does the same with `part_two`.
+1. **`main`** is where every Rust program starts. It loads your puzzle input,
+   gives it to `solve_part_one` and `solve_part_two`, and prints their answers.
+2. **`load_puzzle_input`** reads `inputs/day01.txt` and returns the whole file
+   as one `String`. If the file is missing, `.expect(...)` stops the program
+   with that message. You don't need to change this function.
+3. **`solve_part_one` and `solve_part_two` are where you write your solution.**
+   Each one receives the puzzle input and returns the answer.
 
-**`part_one` and `part_two` are where you write your solution.** Each one takes
-the input and returns the answer.
+`todo!(...)` is a placeholder. If you run the program before writing a part, it
+stops with `not yet implemented: solve part one using puzzle_input`. Delete the
+`todo!` line and write your code there. Until then, the compiler also warns
+`unused variable: puzzle_input`, and that warning goes away once you use it.
 
-- `input: &str` is the whole file as text. The `&` means the function borrows
-  it (reads it without taking ownership), so both parts can use the same input.
+- `puzzle_input: &str` is the whole file as text. The `&` means the function
+  borrows it (reads it without taking ownership), so both parts can use it.
 - `-> u64` means it returns an unsigned 64-bit number. If an answer can be
   negative, change it to `i64`. If it's text, change it to `String`.
-- The starter code returns the number of lines in your input. That's not an
-  answer. It's only there so your first run proves the input is loading. Replace
-  it with your solution.
 - The last line of a function, written without a semicolon, is what it returns.
   No `return` keyword needed.
 
@@ -76,21 +82,23 @@ You can add your own helper functions, `struct`s and `enum`s anywhere in the fil
 
 Each day's puzzle has two parts, and each part is worth a star.
 
-- **Part 1** is shown first. Write `part_one`, run it, and submit the answer on
-  the website.
+- **Part 1** is shown first. Write `solve_part_one`, run it, and submit the
+  answer on the website.
 - **Part 2** appears only after you solve part 1. It uses **the same input** but
-  changes the rules. Write `part_two` then.
+  changes the rules. Write `solve_part_two` then. Part 2 stays `todo!` until
+  you get there, so after you solve part 1 a run prints your part 1 answer, then
+  stops at part 2. That's expected.
 
 Both parts usually need the input broken up the same way, so a `parse` function
 that both call is common:
 
 ```rust
-fn parse(input: &str) -> Vec<u64> {
-    input.lines().map(|line| line.parse().unwrap()).collect()
+fn parse(puzzle_input: &str) -> Vec<u64> {
+    puzzle_input.lines().map(|line| line.parse().unwrap()).collect()
 }
 
-fn part_one(input: &str) -> u64 {
-    let numbers = parse(input);
+fn solve_part_one(puzzle_input: &str) -> u64 {
+    let numbers = parse(puzzle_input);
     ...
 }
 ```
@@ -252,7 +260,7 @@ mod tests {
 
     #[test]
     fn part_one_solves_example() {
-        assert_eq!(part_one(EXAMPLE), 142);
+        assert_eq!(solve_part_one(EXAMPLE), 142);
     }
 }
 ```
@@ -264,7 +272,7 @@ cargo test --bin day01
 ```
 
 - `#[cfg(test)]` means this block only exists when you run `cargo test`.
-- `use super::*` lets the tests see `part_one` and `part_two`.
+- `use super::*` lets the tests see `solve_part_one` and `solve_part_two`.
 - If the example contains quotes or backslashes, use a raw string:
   `r#"..."#`.
 

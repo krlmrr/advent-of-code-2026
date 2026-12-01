@@ -5,18 +5,22 @@ use tools::{day_path, download_input, input_path, parse_day};
 const TEMPLATE: &str = r#"use std::fs;
 
 fn main() {
-    let input = fs::read_to_string("inputs/dayNN.txt").expect("could not read inputs/dayNN.txt");
+    let puzzle_input = load_puzzle_input();
 
-    println!("Part 1: {}", part_one(&input));
-    println!("Part 2: {}", part_two(&input));
+    println!("Part 1: {}", solve_part_one(&puzzle_input));
+    println!("Part 2: {}", solve_part_two(&puzzle_input));
 }
 
-fn part_one(input: &str) -> u64 {
-    input.lines().count() as u64
+fn load_puzzle_input() -> String {
+    fs::read_to_string("inputs/dayNN.txt").expect("could not read inputs/dayNN.txt")
 }
 
-fn part_two(input: &str) -> u64 {
-    input.lines().count() as u64
+fn solve_part_one(puzzle_input: &str) -> u64 {
+    todo!("solve part one using puzzle_input")
+}
+
+fn solve_part_two(puzzle_input: &str) -> u64 {
+    todo!("solve part two using puzzle_input")
 }
 "#;
 
