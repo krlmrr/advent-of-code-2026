@@ -1,0 +1,10 @@
+#!/bin/sh
+
+echo "Running clippy..."
+
+if ! cargo clippy --quiet --workspace --all-targets -- --deny warnings; then
+    echo ""
+    echo "Commit blocked: fix the clippy warnings above, then commit again."
+    echo "To commit anyway, use: git commit --no-verify"
+    exit 1
+fi

@@ -7,3 +7,6 @@ edition = "2024"
 
 [workspace]
 members = ["tools"]
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

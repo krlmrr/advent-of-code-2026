@@ -191,7 +191,7 @@ can use your Advent of Code account.
 | `cargo new-day 2` | creates day 2's file and downloads its input |
 | `cargo download 2` | downloads day 2's input only |
 | `cargo setup` | saves your session cookie (one time) |
-| `cargo clippy` | suggests more idiomatic Rust (great for learning) |
+| `cargo clippy` | suggests more idiomatic Rust (also runs on every commit) |
 | `cargo fmt` | formats your code |
 
 `new-day`, `download` and `setup` are shortcuts defined in
@@ -290,12 +290,37 @@ Some puzzles give a different example for part 2. If yours does, save it as
 Read the whole error, including the `help:` lines. They often contain the exact
 fix. Fighting the borrow checker is normal at first and gets easier quickly.
 
+## Clippy
+
+Clippy is Rust's linter: it reads your code and suggests more idiomatic ways to
+write it. It came with your Rust install, so there's nothing to add.
+
+```sh
+cargo clippy
+```
+
+This project turns on clippy's **pedantic** rules for your day files (see
+`[lints.clippy]` in `Cargo.toml`). They're stricter than the defaults and catch
+smaller style points, like writing `186276` as `186_276`. That's a lot of
+free feedback while you learn. Every warning includes a link explaining the
+rule.
+
 ## Saving Your Work
 
 ```sh
 git add src/bin/day01.rs
 git commit -m "Day 1"
 git push
+```
+
+Every commit runs clippy first. If it finds any warning, the commit is blocked
+until you fix it. In a real emergency, `git commit --no-verify` skips the check.
+
+The check lives in `.githooks/pre-commit`. Git doesn't turn on a repo's hooks
+by itself, so after cloning this project somewhere new, run this once:
+
+```sh
+git config core.hooksPath .githooks
 ```
 
 ## Learning Resources
