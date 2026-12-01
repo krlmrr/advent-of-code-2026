@@ -2,3 +2,4 @@
 scaffold = "run --quiet --bin scaffold --"
 download = "run --quiet --bin download --"
 solve = "run --release --bin"
+setup = "run --quiet --bin setup --"

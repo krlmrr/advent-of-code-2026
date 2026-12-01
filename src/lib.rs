@@ -67,9 +67,32 @@ pub fn parse_day(argument: Option<String>) -> u8 {
         })
 }
 
+pub fn session_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(".aoc-session")
+}
+
+fn read_session() -> Result<String, String> {
+    let path = session_path();
+
+    let session = fs::read_to_string(&path)
+        .map_err(|_| {
+            format!(
+                "no session cookie found in {}; run `cargo setup`",
+                path.display()
+            )
+        })?
+        .trim()
+        .to_string();
+
+    if session.is_empty() {
+        return Err(format!("{} is empty; skipping download", path.display()));
+    }
+
+    Ok(session)
+}
+
 pub fn download_input(day: u8) -> Result<(), String> {
-    let session = std::env::var("AOC_SESSION")
-        .map_err(|_| "AOC_SESSION is not set; skipping download".to_string())?;
+    let session = read_session()?;
 
     let mut curl = Command::new("curl")
         .args(["--silent", "--show-error", "--fail", "--header", "@-"])
