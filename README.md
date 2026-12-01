@@ -1,19 +1,14 @@
 # Advent of Code 2026
 
-Rust solutions, one binary per day in `src/bin/NN.rs`.
+My Advent of Code 2026 solutions, written while learning Rust. Each day is one
+file in `src/bin/`.
 
-New to the project? Start with [GUIDE.md](GUIDE.md).
+```sh
+cargo setup              # one time: save your adventofcode.com session cookie
+cargo new-day 2          # create src/bin/day02.rs and download the input
+cargo run --bin day02    # run it
+```
 
-| Command | What it does |
-| --- | --- |
-| `cargo setup` | Saves your adventofcode.com session cookie (one time) |
-| `cargo scaffold 3` | Creates `src/bin/03.rs` from the template and downloads the input |
-| `cargo download 3` | Downloads the input to `inputs/03.txt` |
-| `cargo solve 03` | Runs both parts in release mode with timings |
-| `cargo test --bin 03` | Runs the day's example tests, if you added any |
+New to the project? Read [GUIDE.md](GUIDE.md).
 
-Downloading needs your session cookie. Run `cargo setup` once to save it to
-`.aoc-session`. See [GUIDE.md](GUIDE.md#getting-your-session-cookie) for how to
-find it.
-
-Puzzle inputs and `.aoc-session` are gitignored.
+Puzzle inputs and the session cookie are gitignored.

@@ -1,59 +1,95 @@
 # How This Project Works
 
-A guide to keep open while you get the hang of things.
-
 ## The Layout
 
 ```
 advent-of-code-2026/
-├── Cargo.toml          project settings and dependencies (like package.json)
-├── Cargo.lock          exact dependency versions (managed by cargo, don't edit)
-├── .cargo/config.toml  defines the shortcuts: cargo setup / scaffold / download / solve
-├── .aoc-session        your session cookie, created by `cargo setup` (never committed)
-├── inputs/             your puzzle inputs: 01.txt, 02.txt, ... (never committed)
-└── src/
-    ├── lib.rs          shared code that every day can use
-    └── bin/
-        ├── 01.rs       day 1 (your code goes here)
-        ├── 02.rs       day 2, and so on
-        ├── setup.rs    helper tool (optional, you never need to open it)
-        ├── scaffold.rs helper tool (optional, you never need to open it)
-        └── download.rs helper tool (optional, you never need to open it)
+├── src/bin/
+│   ├── day01.rs        ← your code for day 1
+│   └── day02.rs        ← your code for day 2, and so on
+├── inputs/
+│   ├── day01.txt       ← your puzzle input for day 1 (never committed)
+│   └── day02.txt
+├── tools/              ← helper commands (you never need to open this)
+├── Cargo.toml          ← project settings
+└── .aoc-session        ← your login cookie, made by `cargo setup` (never committed)
 ```
 
-**Every file in `src/bin/` is its own small program.** `01.rs` doesn't know about
-`02.rs`, so each day is separate, and a broken day 5 won't stop day 6 from
-compiling.
+That's it: **one file of code per day, one input file per day.**
 
-**`lib.rs` is the shared part.** Right now it reads your input file, times your
-answers and prints them. Later you can put code you reuse across days here (see
-"Sharing Code Between Days" below).
+## Running a Day
+
+```sh
+cargo run --bin day01
+```
+
+This compiles `src/bin/day01.rs` and runs it. That's standard Cargo: every file
+in `src/bin/` is a separate program, and `--bin day01` picks which one to run.
+
+Run it from the project folder, because that's where it looks for
+`inputs/day01.txt`.
+
+## A Day File, Top to Bottom
+
+```rust
+use std::fs;
+
+fn main() {
+    let input = fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt");
+
+    println!("Part 1: {}", part_one(&input));
+    println!("Part 2: {}", part_two(&input));
+}
+
+fn part_one(input: &str) -> u64 {
+    input.lines().count() as u64
+}
+
+fn part_two(input: &str) -> u64 {
+    input.lines().count() as u64
+}
+```
+
+**`main`** is where every Rust program starts. Here it does three things:
+
+1. `fs::read_to_string(...)` reads the whole input file into one `String`.
+   `.expect(...)` stops the program with that message if the file is missing.
+2. It calls `part_one`, passing the input, and prints what comes back.
+3. It does the same with `part_two`.
+
+**`part_one` and `part_two` are where you write your solution.** Each one takes
+the input and returns the answer.
+
+- `input: &str` is the whole file as text. The `&` means the function borrows
+  it (reads it without taking ownership), so both parts can use the same input.
+- `-> u64` means it returns an unsigned 64-bit number. If an answer can be
+  negative, change it to `i64`. If it's text, change it to `String`.
+- The starter code returns the number of lines in your input. That's not an
+  answer. It's only there so your first run proves the input is loading. Replace
+  it with your solution.
+- The last line of a function, written without a semicolon, is what it returns.
+  No `return` keyword needed.
+
+You can add your own helper functions, `struct`s and `enum`s anywhere in the file.
 
 ## Two Parts Per Day
 
-Each day is one puzzle with two parts. Each part is worth a star.
+Each day's puzzle has two parts, and each part is worth a star.
 
-- **Part 1** is shown first. Solve it and submit the answer.
-- **Part 2** only appears after you've solved part 1. It uses **the same input**
-  but changes the rules or raises the stakes.
+- **Part 1** is shown first. Write `part_one`, run it, and submit the answer on
+  the website.
+- **Part 2** appears only after you solve part 1. It uses **the same input** but
+  changes the rules. Write `part_two` then.
 
-They match the two functions in your day file: `part_one` and `part_two`. Until
-you write `part_two`, it returns `None` and shows as "unsolved".
-
-Both parts usually need the same parsing, so a common pattern is a `parse`
-function that both parts call:
+Both parts usually need the input broken up the same way, so a `parse` function
+that both call is common:
 
 ```rust
 fn parse(input: &str) -> Vec<u64> {
-    ...
+    input.lines().map(|line| line.parse().unwrap()).collect()
 }
 
-pub fn part_one(input: &str) -> Option<u64> {
-    let numbers = parse(input);
-    ...
-}
-
-pub fn part_two(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> u64 {
     let numbers = parse(input);
     ...
 }
@@ -61,194 +97,93 @@ pub fn part_two(input: &str) -> Option<u64> {
 
 ## Starting a New Day
 
-### The Manual Way (No Tools Needed)
+```sh
+cargo new-day 2
+```
 
-1. Copy the previous day:
-   ```sh
-   cp src/bin/01.rs src/bin/02.rs
-   ```
-2. In `02.rs`, change the first line to `advent_of_code_2026::day!(2);`
-   and clear out the old code (keep the shape of `part_one` and `part_two`).
-3. Open `https://adventofcode.com/2026/day/2/input` in your browser, copy
-   everything, and paste it into a new file `inputs/02.txt`.
+This creates `src/bin/day02.rs` (the same starter as above) and downloads your
+input to `inputs/day02.txt`. Then run it:
 
-### The Shortcut Way (Optional)
+```sh
+cargo run --bin day02
+```
 
-The helper tools do the same steps for you:
+If you don't want to use the tool, do it by hand instead:
 
-| Command | What it does |
-| --- | --- |
-| `cargo setup` | one time only: saves your session cookie (see the next section) |
-| `cargo scaffold 2` | creates `src/bin/02.rs` from a blank template and downloads the input |
-| `cargo download 2` | downloads the input only (for when the day file already exists) |
+1. Copy `src/bin/day01.rs` to `src/bin/day02.rs` and change `day01` to `day02`
+   in both places on the `read_to_string` line.
+2. Copy the input from `adventofcode.com/2026/day/2/input` into `inputs/day02.txt`.
 
-Downloading needs your session cookie. See the next section.
+Puzzles unlock at midnight US Eastern time (11 PM Central). Before then,
+downloads fail.
 
-## Getting Your Session Cookie
+## One-Time Setup: Your Session Cookie
 
-The download tool needs your **session cookie**: a long string of letters and
-numbers that adventofcode.com stores in your browser once you're logged in. It's
-how the site knows the request is coming from you, which matters because every
-person gets a different puzzle input.
+Downloading needs your **session cookie**, which is how adventofcode.com knows
+it's you. Everyone gets a different input, so it can't download without it.
 
-### Step 1: Copy the Cookie From Your Browser
+### 1. Copy It From Your Browser
 
 **Chrome, Arc, Brave or Edge**
 
 1. Go to adventofcode.com and make sure you're logged in.
 2. Press **Cmd+Option+I** to open DevTools.
-3. Click the **Application** tab at the top. If you can't see it, click `»` to
-   show more tabs.
+3. Click the **Application** tab. If you can't see it, click `»` for more tabs.
 4. In the left sidebar, open **Cookies** and click `https://adventofcode.com`.
-5. Find the row named **`session`**, double-click its **Value** to select it,
-   and copy it.
+5. Double-click the **Value** of the row named **`session`** and copy it.
 
 **Safari**
 
-1. Turn on developer tools first: **Safari → Settings → Advanced**, then check
+1. Turn on developer tools: **Safari → Settings → Advanced**, then check
    **"Show features for web developers"**.
 2. Go to adventofcode.com while logged in and press **Cmd+Option+I**.
-3. Open the **Storage** tab, then **Cookies**, and copy the value of **`session`**.
+3. Open **Storage**, then **Cookies**, and copy the value of **`session`**.
 
 **Firefox**
 
 1. Go to adventofcode.com while logged in and press **Cmd+Option+I**.
-2. Open the **Storage** tab, then **Cookies** → `https://adventofcode.com`, and
-   copy the value of **`session`**.
+2. Open **Storage**, then **Cookies** → `https://adventofcode.com`, and copy the
+   value of **`session`**.
 
-### Step 2: Save It in the Project
-
-From the project folder, run:
+### 2. Save It
 
 ```sh
 cargo setup
 ```
 
-Paste the cookie when it asks and press Enter. It saves the cookie to a file
-named `.aoc-session` in the project folder.
+Paste the cookie when it asks and press Enter. It's saved to `.aoc-session` in
+the project folder. Git ignores that file, so it's never pushed to GitHub.
 
-Git ignores this file (it's listed in `.gitignore`), so it's never committed or
-pushed to GitHub. The leading `.` makes it a hidden file, so you won't see it in
-Finder or a plain `ls`. Use `ls -a` to check that it's there.
-
-Press Enter without pasting anything and it creates an empty `.aoc-session` for
-you to fill in later. Run `cargo setup` again at any time to replace the cookie.
-
-### Step 3: Check That It Works
+### 3. Check It
 
 ```sh
 cargo download 1
 ```
 
-It should print `Saved .../inputs/01.txt`. If it fails, the message tells you
-which problem you hit:
+It should print `Saved .../inputs/day01.txt`.
 
-| Message | Fix |
+The cookie typically lasts about a month. If downloads start failing, copy a
+fresh one and run `cargo setup` again. Treat it like a password: anyone with it
+can use your Advent of Code account.
+
+## All the Commands
+
+| Command | What it does |
 | --- | --- |
-| `no session cookie found in ...` | run `cargo setup` |
-| `... is empty` | run `cargo setup` and paste the cookie |
-| `download failed ...` | the cookie is wrong or expired, or the puzzle isn't unlocked yet |
+| `cargo run --bin day01` | runs day 1 |
+| `cargo new-day 2` | creates day 2's file and downloads its input |
+| `cargo download 2` | downloads day 2's input only |
+| `cargo setup` | saves your session cookie (one time) |
+| `cargo clippy` | suggests more idiomatic Rust (great for learning) |
+| `cargo fmt` | formats your code |
 
-### Good to Know
-
-- **It typically lasts about a month.** If downloads start failing later in
-  December, copy a fresh one the same way and run `cargo setup` again.
-- **Downloads fail before a puzzle unlocks.** New puzzles appear at midnight
-  US Eastern time (11 PM Central).
-- **Treat it like a password.** Anyone who has it can use your Advent of Code
-  account. Never paste it into your code. Before committing, `git status` should
-  never list `.aoc-session`.
-
-## The Daily Loop
-
-```sh
-cargo solve 02          # run on your real input and print the answers
-```
-
-Note that `solve` takes the two-digit day (`02`), the same as the file name.
-
-Write some code, run `cargo solve`, and submit the answer on the website. If
-it's wrong, see "Optional: Testing Against the Example" below.
-
-## Reading the Day File
-
-```rust
-advent_of_code_2026::day!(1);
-```
-
-This is a **macro** from `lib.rs`: the wiring that turns your file into a
-runnable program. It isn't your solution, and you never put code in it. It
-writes `main()` for you, which does roughly this:
-
-```rust
-fn main() {
-    let input = read_input(1);
-    println!("{:?}", part_one(&input));
-    println!("{:?}", part_two(&input));
-}
-```
-
-In other words, it reads `inputs/01.txt`, hands the text to your two functions
-as `input`, then times and prints what they return. Leave it alone apart from
-the day number. Your solution goes in `part_one` and `part_two`.
-
-```rust
-pub fn part_one(_input: &str) -> Option<u64> {
-    None
-}
-```
-
-- **`&str`** is your whole input file as text. Your function borrows it (reads
-  it) but doesn't own it.
-- **`Option<u64>`** means "either `Some(answer)` or `None`". Return
-  `Some(total)` once you have an answer.
-- **`u64`** is an unsigned 64-bit integer. If answers can go negative, change it
-  to `i64`. If the answer is text, use `String`.
-- **The `_` in `_input`** tells Rust "I know this is unused." Rename it to
-  `input` once you use it.
-- **No `return` needed:** the last expression in a function, written without a
-  semicolon, is the return value.
-
-## Optional: Testing Against the Example
-
-Every puzzle includes a small example with its answer. When your real answer is
-wrong, checking your code against that example is the fastest way to find the
-bug, because it's small enough to work through by hand.
-
-Add this to the bottom of your day file:
-
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const EXAMPLE: &str = "paste the example here";
-
-    #[test]
-    fn part_one_solves_example() {
-        assert_eq!(part_one(EXAMPLE), Some(142));
-    }
-}
-```
-
-Then run it:
-
-```sh
-cargo test --bin 02
-```
-
-- **`#[cfg(test)]`** means this block only exists when you run `cargo test`, so
-  it never affects `cargo solve`.
-- **`use super::*`** brings your `part_one` and `part_two` into the tests.
-- Paste the puzzle's example input between the quotes of `EXAMPLE`. A multi-line
-  string is fine. If the example contains quotes or backslashes, use a raw
-  string: `r"..."` (or `r#"..."#` if it contains `"`).
-- Replace `142` with the answer the puzzle gives for the example.
-- For part two, add a second `#[test]` function that calls `part_two`.
+`new-day`, `download` and `setup` are shortcuts defined in
+`.cargo/config.toml`. They run the programs in `tools/`. `run`, `clippy` and
+`fmt` are built into Cargo.
 
 ## Rust Patterns You'll Use Constantly
 
-Breaking input apart:
+Breaking the input apart:
 
 ```rust
 input.lines()                  // one item per line
@@ -259,98 +194,96 @@ line.chars()                   // one character at a time
 input.split("\n\n")            // blocks separated by blank lines
 ```
 
-Turning text into numbers:
+Turning text into a number:
 
 ```rust
 let number: u64 = text.parse().unwrap();
 ```
 
-`.parse()` returns a `Result` because it can fail. `.unwrap()` means "crash if
-it failed", which is fine for puzzle input you trust.
+`.parse()` can fail, so it returns a `Result`. `.unwrap()` means "stop the
+program if it failed", which is fine for puzzle input you trust.
 
-Loops vs. iterators: both are fine, so use whichever you can read.
+Loops and iterators do the same job, so use whichever you can read:
 
 ```rust
 let mut total = 0;
 for line in input.lines() {
     total += line.len() as u64;
 }
-Some(total)
+total
 ```
 
 ```rust
-Some(input.lines().map(|line| line.len() as u64).sum())
+input.lines().map(|line| line.len() as u64).sum()
 ```
 
-- **`let mut`**: variables can't change unless you mark them `mut`.
-- **`|line| ...`** is a closure, a small inline function.
-- **Iterators** (`.map`, `.filter`, `.sum`, `.max`, `.count`) are worth learning
-  early. They replace most loops.
+- Variables can't change unless you declare them with `let mut`.
+- `|line| ...` is a closure: a small inline function.
+- Iterator methods like `.map`, `.filter`, `.sum`, `.max` and `.count` are worth
+  learning early. They replace most loops.
 
 Collections you'll reach for:
 
 | Type | Use it for |
 | --- | --- |
 | `Vec<T>` | a list |
-| `HashMap<K, V>` | lookups by key |
+| `HashMap<K, V>` | looking things up by key |
 | `HashSet<T>` | "have I seen this before?" |
-| `VecDeque<T>` | a queue (breadth-first search) |
+| `VecDeque<T>` | a queue |
 
-Import the hash and queue types at the top of the file:
+The last three need importing at the top of the file:
 
 ```rust
 use std::collections::{HashMap, HashSet, VecDeque};
 ```
 
-## Sharing Code Between Days
+## Optional: Testing Against the Example
 
-Don't do this up front. Wait until you notice yourself copying the same code a
-second time. Then:
+Every puzzle includes a small example with its answer. When your real answer is
+wrong, checking your code against the example is the fastest way to find the
+bug. Add this to the bottom of your day file:
 
-1. Create `src/grid.rs` (for example) and make the things you want to share `pub`.
-2. Add `pub mod grid;` to `src/lib.rs`.
-3. Use it from any day:
-   ```rust
-   use advent_of_code_2026::grid::Grid;
-   ```
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-## Adding Libraries
+    const EXAMPLE: &str = "paste the example here";
 
-```sh
-cargo add itertools
+    #[test]
+    fn part_one_solves_example() {
+        assert_eq!(part_one(EXAMPLE), 142);
+    }
+}
 ```
 
-This adds it to `Cargo.toml`, and every day can use it.
+Replace `142` with the example's answer from the puzzle, then run:
 
-## Useful Commands
+```sh
+cargo test --bin day01
+```
 
-| Command | What it does |
-| --- | --- |
-| `cargo test --bin 01` | run day 1's tests, if you added any |
-| `cargo solve 01` | run day 1 on the real input |
-| `cargo clippy --bin 01` | suggests more idiomatic Rust (great for learning) |
-| `cargo fmt` | formats all your code |
-| `rustup doc --std` | opens the standard library docs offline |
+- `#[cfg(test)]` means this block only exists when you run `cargo test`.
+- `use super::*` lets the tests see `part_one` and `part_two`.
+- If the example contains quotes or backslashes, use a raw string:
+  `r#"..."#`.
 
 ## When the Compiler Complains
 
 Read the whole error, including the `help:` lines. They often contain the exact
-fix. Fighting the borrow checker is normal at first, and it gets easier quickly.
+fix. Fighting the borrow checker is normal at first and gets easier quickly.
 
 ## Saving Your Work
 
 ```sh
-git add src/bin/01.rs
+git add src/bin/day01.rs
 git commit -m "Day 1"
 git push
 ```
-
-Your `inputs/` folder is ignored by git on purpose: the Advent of Code author
-asks people not to publish puzzle inputs.
 
 ## Learning Resources
 
 - **The Rust Book** (doc.rust-lang.org/book): read chapters 1–8 over the month.
 - **Rust by Example** (doc.rust-lang.org/rust-by-example): short runnable examples.
-- **Standard library docs**: the `str` and `Iterator` pages are the most useful
-  for these puzzles.
+- **`rustup doc --std`**: the standard library docs, offline. The `str` and
+  `Iterator` pages are the most useful for these puzzles.

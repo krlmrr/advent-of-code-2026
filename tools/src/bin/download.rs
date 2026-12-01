@@ -1,4 +1,4 @@
-use advent_of_code_2026::{download_input, input_path, parse_day};
+use tools::{download_input, input_path, parse_day};
 
 fn main() {
     let day = parse_day(std::env::args().nth(1));

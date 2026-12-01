@@ -5,3 +5,7 @@ version = 4
 [[package]]
 name = "advent_of_code_2026"
 version = "0.1.0"
+
+[[package]]
+name = "tools"
+version = "0.1.0"

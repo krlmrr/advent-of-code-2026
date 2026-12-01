@@ -1,5 +1,4 @@
 [alias]
-scaffold = "run --quiet --bin scaffold --"
-download = "run --quiet --bin download --"
-solve = "run --release --bin"
-setup = "run --quiet --bin setup --"
+setup = "run --quiet --package tools --bin setup --"
+new-day = "run --quiet --package tools --bin new-day --"
+download = "run --quiet --package tools --bin download --"

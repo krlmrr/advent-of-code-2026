@@ -1,7 +1,7 @@
 use std::fs;
 use std::io::{self, Write};
 
-use advent_of_code_2026::session_path;
+use tools::session_path;
 
 fn main() {
     let path = session_path();
