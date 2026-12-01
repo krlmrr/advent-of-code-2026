@@ -20,6 +20,12 @@ pub fn input_path(day: u8) -> PathBuf {
         .join(format!("day{day:02}.txt"))
 }
 
+pub fn example_path(day: u8) -> PathBuf {
+    project_root()
+        .join("examples")
+        .join(format!("day{day:02}.txt"))
+}
+
 pub fn day_path(day: u8) -> PathBuf {
     project_root()
         .join("src/bin")

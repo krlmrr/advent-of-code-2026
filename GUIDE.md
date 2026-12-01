@@ -10,12 +10,15 @@ advent-of-code-2026/
 ├── inputs/
 │   ├── day01.txt       ← your puzzle input for day 1 (never committed)
 │   └── day02.txt
+├── examples/
+│   ├── day01.txt       ← the puzzle's example for day 1, for tests (never committed)
+│   └── day02.txt
 ├── tools/              ← helper commands (you never need to open this)
 ├── Cargo.toml          ← project settings
 └── .aoc-session        ← your login cookie, made by `cargo setup` (never committed)
 ```
 
-That's it: **one file of code per day, one input file per day.**
+That's it: **one file of code per day, plus its input and its example.**
 
 ## Running a Day
 
@@ -113,8 +116,9 @@ fn solve_part_one(puzzle_input: &str) -> u64 {
 cargo new-day 2
 ```
 
-This creates `src/bin/day02.rs` (the same starter as above) and downloads your
-input to `inputs/day02.txt`. Then run it:
+This creates `src/bin/day02.rs` (the same starter as above), creates an empty
+`examples/day02.txt` for the puzzle's example, and downloads your input to
+`inputs/day02.txt`. Then run it:
 
 ```sh
 cargo run --bin day02
@@ -125,6 +129,7 @@ If you don't want to use the tool, do it by hand instead:
 1. Copy `src/bin/day01.rs` to `src/bin/day02.rs` and change `day01` to `day02`
    in both places on the `read_to_string` line.
 2. Copy the input from `adventofcode.com/2026/day/2/input` into `inputs/day02.txt`.
+3. Paste the puzzle's example into a new file, `examples/day02.txt`.
 
 Puzzles unlock at midnight US Eastern time (11 PM Central). Before then,
 downloads fail.
@@ -249,36 +254,36 @@ The last three need importing at the top of the file:
 use std::collections::{HashMap, HashSet, VecDeque};
 ```
 
-## Optional: Testing Against the Example
+## Testing Against the Example
 
-Every puzzle includes a small example with its answer. When your real answer is
-wrong, checking your code against the example is the fastest way to find the
-bug. Add this to the bottom of your day file:
+Every puzzle includes a small example with its answer. Checking your code
+against it is the fastest way to find a bug, because it's small enough to work
+through by hand.
 
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
+1. Paste the example from the puzzle into `examples/day02.txt`, exactly as shown.
+2. At the bottom of `day02.rs`, change the `0` in the test to the example's
+   answer:
+   ```rust
+   #[test]
+   fn part_one_solves_example() {
+       assert_eq!(solve_part_one(&load_example()), 0);
+   }
+   ```
+3. Run:
+   ```sh
+   cargo test --bin day02
+   ```
 
-    const EXAMPLE: &str = "paste the example here";
-
-    #[test]
-    fn part_one_solves_example() {
-        assert_eq!(solve_part_one(EXAMPLE), 142);
-    }
-}
-```
-
-Replace `142` with the example's answer from the puzzle, then run:
-
-```sh
-cargo test --bin day01
-```
-
-- `#[cfg(test)]` means this block only exists when you run `cargo test`.
+- `load_example` works like `load_puzzle_input`, but reads `examples/day02.txt`.
+- `#[cfg(test)]` means the whole block only exists when you run `cargo test`.
 - `use super::*` lets the tests see `solve_part_one` and `solve_part_two`.
-- If the example contains quotes or backslashes, use a raw string:
-  `r#"..."#`.
+- Tests hide `println!` and `dbg!` output unless you add `-- --nocapture`:
+  `cargo test --bin day02 -- --nocapture`.
+- For part 2, copy the test function, rename it `part_two_solves_example`, and
+  call `solve_part_two` with the part 2 example answer.
+
+Some puzzles give a different example for part 2. If yours does, save it as
+`examples/day02-part2.txt` and load that file in the part 2 test instead.
 
 ## When the Compiler Complains
 

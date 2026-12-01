@@ -57,31 +57,12 @@ fn solve_part_two(puzzle_input: &str) -> u64 {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "\
-        57\n\
-        57\n\
-        55\n\
-        57\n\
-        76\n\
-        78\n\
-        57\n\
-        45\n\
-        43\n\
-        78\n\
-        43\n\
-        76\n\
-        43\n\
-        78\n\
-        57\n\
-        45\n\
-        57\n\
-        76\n\
-        43\n\
-        43\n\
-        76";
+    fn load_example() -> String {
+        fs::read_to_string("examples/day01.txt").expect("could not read examples/day01.txt")
+    }
 
     #[test]
     fn part_one_solves_example() {
-        assert_eq!(solve_part_one(EXAMPLE), 186276);
+        assert_eq!(solve_part_one(&load_example()), 186276);
     }
 }
