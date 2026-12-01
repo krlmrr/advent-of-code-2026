@@ -15,11 +15,11 @@ fn load_puzzle_input() -> String {
     fs::read_to_string("inputs/dayNN.txt").expect("could not read inputs/dayNN.txt")
 }
 
-fn solve_part_one(puzzle_input: &str) -> u64 {
+fn solve_part_one(_puzzle_input: &str) -> u64 {
     todo!("solve part one using puzzle_input")
 }
 
-fn solve_part_two(puzzle_input: &str) -> u64 {
+fn solve_part_two(_puzzle_input: &str) -> u64 {
     todo!("solve part two using puzzle_input")
 }
 "#;

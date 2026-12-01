@@ -45,11 +45,11 @@ fn load_puzzle_input() -> String {
     fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt")
 }
 
-fn solve_part_one(puzzle_input: &str) -> u64 {
+fn solve_part_one(_puzzle_input: &str) -> u64 {
     todo!("solve part one using puzzle_input")
 }
 
-fn solve_part_two(puzzle_input: &str) -> u64 {
+fn solve_part_two(_puzzle_input: &str) -> u64 {
     todo!("solve part two using puzzle_input")
 }
 ```
@@ -66,8 +66,12 @@ Read it top to bottom:
 
 `todo!(...)` is a placeholder. If you run the program before writing a part, it
 stops with `not yet implemented: solve part one using puzzle_input`. Delete the
-`todo!` line and write your code there. Until then, the compiler also warns
-`unused variable: puzzle_input`, and that warning goes away once you use it.
+`todo!` line and write your code there.
+
+**When you start writing a part, remove the underscore: `_puzzle_input` becomes
+`puzzle_input`.** A leading `_` tells Rust "this is unused on purpose," which
+keeps the compiler from warning about the empty starter. Once you use it, the
+underscore no longer fits.
 
 - `puzzle_input: &str` is the whole file as text. The `&` means the function
   borrows it (reads it without taking ownership), so both parts can use it.
