@@ -68,7 +68,7 @@ pub fn part_two(input: &str) -> Option<u64> {
    cp src/bin/01.rs src/bin/02.rs
    ```
 2. In `02.rs`, change the first line to `advent_of_code_2026::solution!(2);`
-   and clear out the old code (keep the shape of `part_one`, `part_two` and the tests).
+   and clear out the old code (keep the shape of `part_one` and `part_two`).
 3. Open `https://adventofcode.com/2026/day/2/input` in your browser, copy
    everything, and paste it into a new file `inputs/02.txt`.
 
@@ -162,15 +162,13 @@ which problem you hit:
 ## The Daily Loop
 
 ```sh
-cargo test --bin 02     # check your code against the puzzle's example
 cargo solve 02          # run on your real input and print the answers
 ```
 
-Note that `solve` and `test` take the two-digit day (`02`), the same as the file
-name.
+Note that `solve` takes the two-digit day (`02`), the same as the file name.
 
-**Get the example test passing first.** The example is small enough to check by
-hand. Your real input isn't.
+Write some code, run `cargo solve`, and submit the answer on the website. If
+it's wrong, see "Optional: Testing Against the Example" below.
 
 ## Reading the Day File
 
@@ -199,26 +197,42 @@ pub fn part_one(_input: &str) -> Option<u64> {
 - **No `return` needed:** the last expression in a function, written without a
   semicolon, is the return value.
 
+## Optional: Testing Against the Example
+
+Every puzzle includes a small example with its answer. When your real answer is
+wrong, checking your code against that example is the fastest way to find the
+bug, because it's small enough to work through by hand.
+
+Add this to the bottom of your day file:
+
 ```rust
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "";
+    const EXAMPLE: &str = "paste the example here";
 
     #[test]
     fn part_one_solves_example() {
-        assert_eq!(part_one(EXAMPLE), None);
+        assert_eq!(part_one(EXAMPLE), Some(142));
     }
 }
 ```
 
-- **`#[cfg(test)]`** means this block only exists when you run `cargo test`.
+Then run it:
+
+```sh
+cargo test --bin 02
+```
+
+- **`#[cfg(test)]`** means this block only exists when you run `cargo test`, so
+  it never affects `cargo solve`.
 - **`use super::*`** brings your `part_one` and `part_two` into the tests.
 - Paste the puzzle's example input between the quotes of `EXAMPLE`. A multi-line
   string is fine. If the example contains quotes or backslashes, use a raw
   string: `r"..."` (or `r#"..."#` if it contains `"`).
-- Replace `None` with the answer the puzzle gives for the example, e.g. `Some(142)`.
+- Replace `142` with the answer the puzzle gives for the example.
+- For part two, add a second `#[test]` function that calls `part_two`.
 
 ## Rust Patterns You'll Use Constantly
 
@@ -300,7 +314,7 @@ This adds it to `Cargo.toml`, and every day can use it.
 
 | Command | What it does |
 | --- | --- |
-| `cargo test --bin 01` | run day 1's tests |
+| `cargo test --bin 01` | run day 1's tests, if you added any |
 | `cargo solve 01` | run day 1 on the real input |
 | `cargo clippy --bin 01` | suggests more idiomatic Rust (great for learning) |
 | `cargo fmt` | formats all your code |
