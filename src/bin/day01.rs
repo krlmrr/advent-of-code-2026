@@ -1,3 +1,5 @@
+use std::cmp::Reverse;
+use std::collections::HashMap;
 use std::fs;
 
 fn main() {
@@ -12,9 +14,74 @@ fn load_puzzle_input() -> String {
 }
 
 fn solve_part_one(puzzle_input: &str) -> u64 {
-    todo!("solve part one using puzzle_input")
+    let mut counts = HashMap::new();
+
+    for id in puzzle_input.lines() {
+        let current_count = counts.get(id).copied().unwrap_or(0);
+
+        counts.insert(id, current_count + 1);
+    }
+
+    let mut sorted: Vec<_> = counts.into_iter().collect();
+
+    sorted.sort_by_key(|id| Reverse(id.1));
+
+    sorted
+        .iter()
+        .take(3)
+        .map(|pair| pair.0.parse::<u64>().unwrap())
+        .product()
 }
 
 fn solve_part_two(puzzle_input: &str) -> u64 {
-    todo!("solve part two using puzzle_input")
+    let mut counts = HashMap::new();
+
+    for id in puzzle_input.lines() {
+        let current_count = counts.get(id).copied().unwrap_or(0);
+
+        counts.insert(id, current_count + 1);
+    }
+
+    let mut sorted: Vec<_> = counts.into_iter().collect();
+
+    sorted.sort_by_key(|id| id.1);
+
+    sorted
+        .iter()
+        .take(3)
+        .map(|pair| pair.0.parse::<u64>().unwrap())
+        .product()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "\
+        57\n\
+        57\n\
+        55\n\
+        57\n\
+        76\n\
+        78\n\
+        57\n\
+        45\n\
+        43\n\
+        78\n\
+        43\n\
+        76\n\
+        43\n\
+        78\n\
+        57\n\
+        45\n\
+        57\n\
+        76\n\
+        43\n\
+        43\n\
+        76";
+
+    #[test]
+    fn part_one_solves_example() {
+        assert_eq!(solve_part_one(EXAMPLE), 186276);
+    }
 }
