@@ -3,7 +3,7 @@ use std::path::PathBuf;
 
 use advent_of_code_2026::{download_input, input_path, parse_day};
 
-const TEMPLATE: &str = r#"advent_of_code_2026::solution!(DAY);
+const TEMPLATE: &str = r#"advent_of_code_2026::day!(DAY);
 
 pub fn part_one(_input: &str) -> Option<u64> {
     None

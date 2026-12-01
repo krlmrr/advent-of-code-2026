@@ -67,7 +67,7 @@ pub fn part_two(input: &str) -> Option<u64> {
    ```sh
    cp src/bin/01.rs src/bin/02.rs
    ```
-2. In `02.rs`, change the first line to `advent_of_code_2026::solution!(2);`
+2. In `02.rs`, change the first line to `advent_of_code_2026::day!(2);`
    and clear out the old code (keep the shape of `part_one` and `part_two`).
 3. Open `https://adventofcode.com/2026/day/2/input` in your browser, copy
    everything, and paste it into a new file `inputs/02.txt`.
@@ -173,12 +173,24 @@ it's wrong, see "Optional: Testing Against the Example" below.
 ## Reading the Day File
 
 ```rust
-advent_of_code_2026::solution!(1);
+advent_of_code_2026::day!(1);
 ```
 
-This is a **macro** from `lib.rs`. It writes `main()` for you: it reads
-`inputs/01.txt`, calls your two functions, times them and prints the results.
-Leave it alone apart from the day number.
+This is a **macro** from `lib.rs`: the wiring that turns your file into a
+runnable program. It isn't your solution, and you never put code in it. It
+writes `main()` for you, which does roughly this:
+
+```rust
+fn main() {
+    let input = read_input(1);
+    println!("{:?}", part_one(&input));
+    println!("{:?}", part_two(&input));
+}
+```
+
+In other words, it reads `inputs/01.txt`, hands the text to your two functions
+as `input`, then times and prints what they return. Leave it alone apart from
+the day number. Your solution goes in `part_one` and `part_two`.
 
 ```rust
 pub fn part_one(_input: &str) -> Option<u64> {

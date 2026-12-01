@@ -1,4 +1,4 @@
-advent_of_code_2026::solution!(1);
+advent_of_code_2026::day!(1);
 
 pub fn part_one(_input: &str) -> Option<u64> {
     None

@@ -6,7 +6,7 @@ use std::process::{Command, Stdio};
 use std::time::Instant;
 
 #[macro_export]
-macro_rules! solution {
+macro_rules! day {
     ($day:expr) => {
         fn main() {
             $crate::run($day, part_one, part_two);
