@@ -49,11 +49,13 @@ fn load_puzzle_input() -> String {
 }
 
 fn solve_part_one(_puzzle_input: &str) -> u64 {
-    todo!("solve part one using puzzle_input")
+    // Write your part one solution here, using puzzle_input.
+    0
 }
 
 fn solve_part_two(_puzzle_input: &str) -> u64 {
-    todo!("solve part two using puzzle_input")
+    // Write your part two solution here, using puzzle_input.
+    0
 }
 ```
 
@@ -67,9 +69,10 @@ Read it top to bottom:
 3. **`solve_part_one` and `solve_part_two` are where you write your solution.**
    Each one receives the puzzle input and returns the answer.
 
-`todo!(...)` is a placeholder. If you run the program before writing a part, it
-stops with `not yet implemented: solve part one using puzzle_input`. Delete the
-`todo!` line and write your code there.
+The comment and the `0` are a placeholder. The function promises to return a
+`u64`, so it needs some number to compile, and `0` is the stand-in. Until you
+write a part, it prints `0`, which is not your answer. Replace both lines with
+your code.
 
 **When you start writing a part, remove the underscore: `_puzzle_input` becomes
 `puzzle_input`.** A leading `_` tells Rust "this is unused on purpose," which
@@ -92,9 +95,8 @@ Each day's puzzle has two parts, and each part is worth a star.
 - **Part 1** is shown first. Write `solve_part_one`, run it, and submit the
   answer on the website.
 - **Part 2** appears only after you solve part 1. It uses **the same input** but
-  changes the rules. Write `solve_part_two` then. Part 2 stays `todo!` until
-  you get there, so after you solve part 1 a run prints your part 1 answer, then
-  stops at part 2. That's expected.
+  changes the rules. Write `solve_part_two` then. Until you get there,
+  a run prints `Part 2: 0`. That's the placeholder, not an answer.
 
 Both parts usually need the input broken up the same way, so a `parse` function
 that both call is common:
@@ -266,7 +268,7 @@ through by hand.
    ```rust
    #[test]
    fn part_one_solves_example() {
-       assert_eq!(solve_part_one(&load_example()), 0);
+       assert_eq!(solve_part_one(&load_example("day02")), 0);
    }
    ```
 3. Run:
@@ -274,7 +276,8 @@ through by hand.
    cargo test --bin day02
    ```
 
-- `load_example` works like `load_puzzle_input`, but reads `examples/day02.txt`.
+- `load_example("day02")` works like `load_puzzle_input`, but reads
+  `examples/day02.txt`.
 - `#[cfg(test)]` means the whole block only exists when you run `cargo test`.
 - `use super::*` lets the tests see `solve_part_one` and `solve_part_two`.
 - Tests hide `println!` and `dbg!` output unless you add `-- --nocapture`:
@@ -283,7 +286,14 @@ through by hand.
   call `solve_part_two` with the part 2 example answer.
 
 Some puzzles give a different example for part 2. If yours does, save it as
-`examples/day02-part2.txt` and load that file in the part 2 test instead.
+`examples/day02-part2.txt` and load it with `load_example("day02-part2")`.
+
+Some puzzles give several examples for one part. Save each in its own file
+(`examples/day02.txt`, `examples/day02-2.txt`, ...) and give each its own test
+(`part_one_solves_example`, `part_one_solves_example_2`, ...).
+
+In Claude Code, `/new-day` asks you for the examples and their answers and
+writes these tests for you. Run it again once part 2 unlocks to add part 2's.
 
 ## When the Compiler Complains
 

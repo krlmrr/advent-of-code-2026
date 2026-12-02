@@ -16,24 +16,27 @@ fn load_puzzle_input() -> String {
 }
 
 fn solve_part_one(_puzzle_input: &str) -> u64 {
-    todo!("solve part one using puzzle_input")
+    // Write your part one solution here, using puzzle_input.
+    0
 }
 
 fn solve_part_two(_puzzle_input: &str) -> u64 {
-    todo!("solve part two using puzzle_input")
+    // Write your part two solution here, using puzzle_input.
+    0
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn load_example() -> String {
-        fs::read_to_string("examples/dayNN.txt").expect("could not read examples/dayNN.txt")
+    fn load_example(name: &str) -> String {
+        let path = format!("examples/{name}.txt");
+        fs::read_to_string(&path).unwrap_or_else(|_| panic!("could not read {path}"))
     }
 
     #[test]
     fn part_one_solves_example() {
-        assert_eq!(solve_part_one(&load_example()), 0);
+        assert_eq!(solve_part_one(&load_example("dayNN")), 0);
     }
 }
 "#;
