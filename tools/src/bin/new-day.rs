@@ -26,7 +26,7 @@ fn solve_part_two(_puzzle_input: &str) -> u64 {
 }
 
 #[cfg(test)]
-mod tests {
+mod dayNN_tests {
     use super::*;
 
     fn load_example(name: &str) -> String {

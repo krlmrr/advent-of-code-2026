@@ -11,7 +11,7 @@ that's already set up, it adds part 2's examples and tests.
 
 The user is learning Rust and writes every solution themselves. This skill
 never solves, summarizes or hints at the puzzle, and in `src/bin/dayNN.rs` it
-changes only the `#[cfg(test)] mod tests` block.
+changes only the `#[cfg(test)] mod dayNN_tests` block.
 
 ## Steps
 
@@ -69,7 +69,7 @@ changes only the `#[cfg(test)] mod tests` block.
    | second | `examples/dayNN-2.txt` | `examples/dayNN-part2-2.txt` |
    | third | `examples/dayNN-3.txt` | `examples/dayNN-part2-3.txt` |
 
-6. **Write one test per example** in the `tests` block. The first test of a
+6. **Write one test per example** in the `dayNN_tests` block. The first test of a
    part fills in the existing `0` (or is added, for part 2); later ones get a
    `_2`, `_3` suffix:
 
@@ -124,7 +124,7 @@ part of the puzzle.
 
 ## What this skill never changes
 
-- Anything in `src/bin/dayNN.rs` outside `mod tests`: the solution is theirs.
+- Anything in `src/bin/dayNN.rs` outside `mod dayNN_tests`: the solution is theirs.
 - An input or example file that already has content.
 
 The puzzle text is theirs to read first: don't fetch, open or describe it.
