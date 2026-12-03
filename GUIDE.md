@@ -196,7 +196,7 @@ can use your Advent of Code account.
 | `cargo new-day 2` | creates day 2's file and downloads its input |
 | `cargo download 2` | downloads day 2's input only |
 | `cargo setup` | saves your session cookie (one time) |
-| `cargo clippy` | suggests more idiomatic Rust (also runs on every commit) |
+| `cargo clippy` | suggests more idiomatic Rust (also runs on commits with code) |
 | `cargo fmt` | formats your code |
 
 `new-day`, `download` and `setup` are shortcuts defined in
@@ -326,8 +326,10 @@ git commit -m "Day 1"
 git push
 ```
 
-Every commit runs clippy first. If it finds any warning, the commit is blocked
-until you fix it. In a real emergency, `git commit --no-verify` skips the check.
+Every commit that includes Rust code runs clippy first. If it finds any
+warning, the commit is blocked until you fix it. Commits of only docs or
+skills skip the check, so they go through while a day is still in
+progress. In a real emergency, `git commit --no-verify` skips the check.
 
 The check lives in `.githooks/pre-commit`. Git doesn't turn on a repo's hooks
 by itself, so after cloning this project somewhere new, run this once:

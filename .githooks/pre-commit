@@ -1,5 +1,11 @@
 #!/bin/sh
 
+# Only check commits that include Rust code or Cargo settings. Commits of
+# docs or skills go through even while a day's code is still in progress.
+if ! git diff --cached --name-only --diff-filter=ACMR | grep -qE '\.rs$|(^|/)Cargo\.(toml|lock)$|^\.cargo/'; then
+    exit 0
+fi
+
 echo "Running clippy..."
 
 if ! cargo clippy --quiet --workspace --all-targets -- --deny warnings; then
