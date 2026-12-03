@@ -296,7 +296,8 @@ Some puzzles give several examples for one part. Save each in its own file
 (`part_one_solves_example`, `part_one_solves_example_2`, ...).
 
 In Claude Code, `/new-day` asks you for the examples and their answers and
-writes these tests for you. Run it again once part 2 unlocks to add part 2's.
+writes these tests for you. Once part 2 unlocks, `/part-two` does the same for
+part 2.
 
 ## When the Compiler Complains
 
