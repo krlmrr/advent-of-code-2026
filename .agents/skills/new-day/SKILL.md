@@ -15,10 +15,9 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
 
 ## Steps
 
-1. **Pick the day.** Use the number the user gave. Without one, use today's
-   day of the month in US Eastern time (`TZ=America/New_York date +%-d`),
-   because puzzles unlock at midnight Eastern. Days run 1–25 in December only;
-   outside that, ask which day.
+1. **Pick the day.** Use the number the user gave. Without one, take the
+   highest existing `src/bin/dayNN.rs` and add 1, or day 1 if there are
+   none. Days run 1–25; past 25, say the event is over and stop.
 
 2. **Run the tool** from the project root:
 

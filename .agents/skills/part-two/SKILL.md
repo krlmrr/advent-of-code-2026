@@ -16,8 +16,8 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
 ## Steps
 
 1. **Pick the day.** Use the number the user gave. Otherwise use the day
-   file changed in `git status --short src/bin/`, or failing that today's
-   day in US Eastern time (`TZ=America/New_York date +%-d`).
+   file changed in `git status --short src/bin/`, or failing that the highest
+   existing `src/bin/dayNN.rs`.
 
 2. **Check the day is ready** by reading the tests in `src/bin/dayNN.rs`:
    - No day file, or `part_one_solves_example` still asserts `0`: part 1

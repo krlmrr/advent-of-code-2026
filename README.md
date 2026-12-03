@@ -11,4 +11,8 @@ cargo run --bin day02    # run it
 
 New to the project? Read [GUIDE.md](GUIDE.md).
 
+In Claude Code, the skills in `.agents/skills/` run each day for you:
+`/new-day` (starts the day after your last one), `/part-two`, `/hint` and
+`/done`.
+
 Puzzle inputs, examples, puzzle text and the session cookie are gitignored.

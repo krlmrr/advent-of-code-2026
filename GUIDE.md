@@ -297,7 +297,8 @@ Some puzzles give several examples for one part. Save each in its own file
 
 In Claude Code, `/new-day` asks you for the examples and their answers and
 writes these tests for you. Once part 2 unlocks, `/part-two` does the same for
-part 2.
+part 2. Neither needs a day number: `/new-day` starts the day after your last
+one, and `/part-two` picks the day you're working on.
 
 ## When the Compiler Complains
 
