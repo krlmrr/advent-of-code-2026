@@ -1,8 +1,11 @@
 use std::fs;
 
-use tools::{cargo_manifest_path, day_path, download_input, example_path, input_path, parse_day};
+use tools::{
+    cargo_manifest_path, day_path, day_tests_path, download_input, example_path, input_path,
+    parse_day,
+};
 
-const TEMPLATE: &str = r#"use std::fs;
+const MAIN_TEMPLATE: &str = r#"use std::fs;
 
 fn main() {
     let puzzle_input = load_puzzle_input();
@@ -26,18 +29,19 @@ fn solve_part_two(_puzzle_input: &str) -> u64 {
 }
 
 #[cfg(test)]
-mod dayNN_tests {
-    use super::*;
+mod dayNN_tests;
+"#;
 
-    fn load_example(name: &str) -> String {
-        let path = format!("puzzles/dayNN/examples/{name}.txt");
-        fs::read_to_string(&path).unwrap_or_else(|_| panic!("could not read {path}"))
-    }
+const TESTS_TEMPLATE: &str = r#"use super::*;
 
-    #[test]
-    fn part_one_solves_example() {
-        assert_eq!(solve_part_one(&load_example("example")), 0);
-    }
+fn load_example(name: &str) -> String {
+    let path = format!("puzzles/dayNN/examples/{name}.txt");
+    fs::read_to_string(&path).unwrap_or_else(|_| panic!("could not read {path}"))
+}
+
+#[test]
+fn part_one_solves_example() {
+    assert_eq!(solve_part_one(&load_example("example")), 0);
 }
 "#;
 
@@ -57,9 +61,17 @@ fn main() {
     )
     .expect("could not create the day's folders");
 
-    fs::write(&path, TEMPLATE.replace("NN", &format!("{day:02}")))
+    fs::write(&path, MAIN_TEMPLATE.replace("NN", &format!("{day:02}")))
         .expect("could not write day file");
     println!("Created {}", path.display());
+
+    let tests_path = day_tests_path(day);
+    fs::write(
+        &tests_path,
+        TESTS_TEMPLATE.replace("NN", &format!("{day:02}")),
+    )
+    .expect("could not write tests file");
+    println!("Created {}", tests_path.display());
 
     add_bin_to_cargo_manifest(day);
 

@@ -30,6 +30,10 @@ pub fn day_path(day: u8) -> PathBuf {
     day_dir(day).join("main.rs")
 }
 
+pub fn day_tests_path(day: u8) -> PathBuf {
+    day_dir(day).join(format!("day{day:02}_tests.rs"))
+}
+
 pub fn cargo_manifest_path() -> PathBuf {
     project_root().join("Cargo.toml")
 }

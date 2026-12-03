@@ -10,8 +10,9 @@ copy of part 1's text, and part 1's examples with tests that check their
 answers. Part 2 comes later, through the `part-two` skill.
 
 The user is learning Rust and writes every solution themselves. This skill
-never solves, summarizes or hints at the puzzle, and in
-`puzzles/dayNN/main.rs` it changes only the `#[cfg(test)] mod dayNN_tests` block.
+never solves, summarizes or hints at the puzzle. Of the day's code it
+changes only the tests file, `puzzles/dayNN/dayNN_tests.rs`, never
+`puzzles/dayNN/main.rs`.
 
 ## Steps
 
@@ -25,8 +26,8 @@ never solves, summarizes or hints at the puzzle, and in
    cargo new-day <N>
    ```
 
-   It creates the day's folder, `puzzles/dayNN/`, with `main.rs` and an empty
-   `examples/example.txt`, adds the day as a `[[bin]]` in `Cargo.toml`, and
+   It creates the day's folder, `puzzles/dayNN/`, with `main.rs`, the tests
+   file `dayNN_tests.rs` and an empty `examples/example.txt`, adds the day as a `[[bin]]` in `Cargo.toml`, and
    tries to download the input to `puzzles/dayNN/input.txt`.
 
    If it prints `puzzles/dayNN/main.rs already exists`, the day was started
@@ -61,7 +62,7 @@ never solves, summarizes or hints at the puzzle, and in
    `example.txt` for the first, then `example-2.txt`, `example-3.txt`, and
    so on.
 
-6. **Write one test per example** in the `dayNN_tests` block. The first fills
+6. **Write one test per example** in `puzzles/dayNN/dayNN_tests.rs`. The first fills
    in the existing `0`; later ones get a `_2`, `_3` suffix:
 
    ```rust
@@ -83,7 +84,7 @@ never solves, summarizes or hints at the puzzle, and in
 
    Then run `cargo test --bin dayNN` to check that the file compiles. Failing
    tests are expected (the starter returns `0`), because the solution isn't
-   written yet. Only a compile error in the tests block is yours to fix.
+   written yet. Only a compile error in the tests file is yours to fix.
 
 7. **Report** in a few lines: what was created or already existed, whether
    the input was downloaded or pasted, that the puzzle text was saved, which
@@ -109,8 +110,7 @@ was ...`: that's their own record.
 
 ## What this skill never changes
 
-- Anything in `puzzles/dayNN/main.rs` outside `mod dayNN_tests`: the
-  solution is theirs.
+- `puzzles/dayNN/main.rs`: the solution is theirs.
 - An input or example file that already has content.
 - A puzzle file that already has content.
 

@@ -10,8 +10,9 @@ part 2's text in the local puzzle copy, and part 2's examples with tests that
 check their answers.
 
 The user is learning Rust and writes every solution themselves. This skill
-never solves, summarizes or hints at the puzzle, and in
-`puzzles/dayNN/main.rs` it changes only the `#[cfg(test)] mod dayNN_tests` block.
+never solves, summarizes or hints at the puzzle. Of the day's code it
+changes only the tests file, `puzzles/dayNN/dayNN_tests.rs`, never
+`puzzles/dayNN/main.rs`.
 
 ## Steps
 
@@ -19,7 +20,8 @@ never solves, summarizes or hints at the puzzle, and in
    file changed in `git status --short puzzles/`, or failing that the highest
    existing `puzzles/dayNN/main.rs`.
 
-2. **Check the day is ready** by reading the tests in `puzzles/dayNN/main.rs`:
+2. **Check the day is ready** by reading the tests in
+   `puzzles/dayNN/dayNN_tests.rs`:
    - No day file, or `part_one_solves_example` still asserts `0`: part 1
      isn't set up yet. Point them at `/new-day` and stop.
    - `part_two_solves_example` already exists: part 2 is set up. Say so and
@@ -41,7 +43,7 @@ never solves, summarizes or hints at the puzzle, and in
    file in `puzzles/dayNN/examples/`: `example-part2.txt` for the first,
    then `example-part2-2.txt`, `example-part2-3.txt`, and so on.
 
-5. **Write one test per example** at the end of the `dayNN_tests` block,
+5. **Write one test per example** at the end of `dayNN_tests.rs`,
    named `part_two_solves_example`, then `_2`, `_3`:
 
    ```rust
@@ -68,7 +70,7 @@ never solves, summarizes or hints at the puzzle, and in
    ```
 
    Then run `cargo test --bin dayNN`. Part 2's tests failing is expected
-   (the starter returns `0`). Only a compile error in the tests block is
+   (the starter returns `0`). Only a compile error in the tests file is
    yours to fix.
 
 6. **Report** in a few lines: that part 2's text was saved, which examples
@@ -88,8 +90,7 @@ puzzle answer was ...`.
 
 ## What this skill never changes
 
-- Anything in `puzzles/dayNN/main.rs` outside `mod dayNN_tests`: the
-  solution is theirs.
+- `puzzles/dayNN/main.rs`: the solution is theirs.
 - Part 1's tests and examples, beyond the `load_example` update above.
 - A part already saved in `puzzles/dayNN/puzzle.md`.
 

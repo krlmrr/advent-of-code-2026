@@ -23,14 +23,14 @@ reports problems in their code but never edits it.
 
    If it reports anything, stop here. List each warning with its line and a
    one-sentence explanation of what the rule wants, then let the user fix it
-   and run `/done` again. Don't edit `puzzles/dayNN/main.rs`, and don't skip the
+   and run `/done` again. Don't edit the day's code, and don't skip the
    hook with `--no-verify`.
 
 3. **Commit** only the day file, plus `Cargo.toml` if it has the day's new
    `[[bin]]` entry (`cargo new-day` adds it):
 
    ```sh
-   git add puzzles/dayNN/main.rs Cargo.toml
+   git add puzzles/dayNN/main.rs puzzles/dayNN/dayNN_tests.rs Cargo.toml
    ```
 
    Message, matching the repo's history:

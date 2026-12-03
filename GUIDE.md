@@ -7,6 +7,7 @@ advent-of-code-2026/
 ├── puzzles/
 │   ├── day01/              ← everything for day 1
 │   │   ├── main.rs         ← your code
+│   │   ├── day01_tests.rs  ← your tests
 │   │   ├── input.txt       ← your puzzle input (never committed)
 │   │   ├── puzzle.md       ← the puzzle text, to reread offline (never committed)
 │   │   └── examples/       ← the puzzle's examples, for tests (never committed)
@@ -19,7 +20,7 @@ advent-of-code-2026/
 ```
 
 That's it: **one folder per day, holding its code, input, puzzle text and
-examples.** Only `main.rs` is committed.
+examples.** Only the two `.rs` files are committed.
 
 ## Running a Day
 
@@ -121,8 +122,8 @@ fn solve_part_one(puzzle_input: &str) -> u64 {
 cargo new-day 2
 ```
 
-This creates `puzzles/day02/` with `main.rs` (the same starter as above) and an
-empty `examples/example.txt` for the puzzle's example, adds `day02` to
+This creates `puzzles/day02/` with `main.rs` (the same starter as above), its
+tests in `day02_tests.rs`, and an empty `examples/example.txt` for the puzzle's example, adds `day02` to
 `Cargo.toml`, and downloads your input to `puzzles/day02/input.txt`. Then run
 it:
 
@@ -132,8 +133,9 @@ cargo run --bin day02
 
 If you don't want to use the tool, do it by hand instead:
 
-1. Copy `puzzles/day01/main.rs` to `puzzles/day02/main.rs` and change `day01`
-   to `day02` everywhere in it.
+1. Copy `puzzles/day01/main.rs` and `day01_tests.rs` into `puzzles/day02/`,
+   rename the tests file `day02_tests.rs`, and change `day01` to `day02`
+   everywhere in both.
 2. Add it to the end of `Cargo.toml`:
    ```toml
    [[bin]]
@@ -276,7 +278,7 @@ through by hand.
 
 1. Paste the example from the puzzle into `puzzles/day02/examples/example.txt`,
    exactly as shown.
-2. At the bottom of `main.rs`, change the `0` in the test to the example's
+2. In `day02_tests.rs`, change the `0` in the test to the example's
    answer:
    ```rust
    #[test]
@@ -291,8 +293,17 @@ through by hand.
 
 - `load_example("example")` works like `load_puzzle_input`, but reads
   `puzzles/day02/examples/example.txt`.
-- `#[cfg(test)]` means the whole block only exists when you run `cargo test`.
-- `use super::*` lets the tests see `solve_part_one` and `solve_part_two`.
+- The tests live in their own file next to `main.rs`. The last lines of
+  `main.rs` pull it in:
+  ```rust
+  #[cfg(test)]
+  mod day02_tests;
+  ```
+  `mod day02_tests;` tells Rust to load `day02_tests.rs` as a module, and
+  `#[cfg(test)]` means it only exists when you run `cargo test`.
+- `use super::*` at the top of the tests file lets the tests see
+  `solve_part_one` and `solve_part_two`, which live in `main.rs`, the
+  module's parent.
 - Tests hide `println!` and `dbg!` output unless you add `-- --nocapture`:
   `cargo test --bin day02 -- --nocapture`.
 - For part 2, copy the test function, rename it `part_two_solves_example`, and
@@ -333,7 +344,7 @@ rule.
 ## Saving Your Work
 
 ```sh
-git add puzzles/day01/main.rs Cargo.toml
+git add puzzles/day01/ Cargo.toml
 git commit -m "Day 1"
 git push
 ```

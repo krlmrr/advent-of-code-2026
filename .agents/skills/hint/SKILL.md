@@ -11,8 +11,8 @@ smallest nudge that gets them moving again is the right size.
 
 ## Steps
 
-1. **See where they are.** Read `puzzles/dayNN/main.rs` (the day they name, or the
-   one changed in `git status`) and run `cargo test --bin dayNN`. If their
+1. **See where they are.** Read `puzzles/dayNN/main.rs` and its tests in
+   `dayNN_tests.rs` (the day they name, or the one changed in `git status`) and run `cargo test --bin dayNN`. If their
    question needs the puzzle's rules, read `puzzles/dayNN/puzzle.md`. If it's
    missing, ask them to paste the part they're on and save it there (the
    file is gitignored). Don't fetch it from the website.
@@ -53,7 +53,7 @@ smallest nudge that gets them moving again is the right size.
 
 ## Never
 
-- Write or edit code in `puzzles/dayNN/main.rs`, or write code that works on their
+- Write or edit code in `puzzles/dayNN/`, or write code that works on their
   puzzle's data, even a "small part" of it.
 - Lay out the algorithm step by step.
 - Work out the answer, or say whether a number they got is right. Point them
