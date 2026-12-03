@@ -9,7 +9,7 @@ fn main() {
 }
 
 fn load_puzzle_input() -> String {
-    fs::read_to_string("inputs/day02.txt").expect("could not read inputs/day02.txt")
+    fs::read_to_string("puzzles/day02/input.txt").expect("could not read puzzles/day02/input.txt")
 }
 
 fn color_map(step: char) -> u64 {
@@ -73,47 +73,47 @@ mod day02_tests {
     use super::*;
 
     fn load_example(name: &str) -> String {
-        let path = format!("examples/{name}.txt");
+        let path = format!("puzzles/day02/examples/{name}.txt");
         fs::read_to_string(&path).unwrap_or_else(|_| panic!("could not read {path}"))
     }
 
     #[test]
     fn part_one_solves_example() {
-        assert_eq!(solve_part_one(&load_example("day02")), 16);
+        assert_eq!(solve_part_one(&load_example("example")), 16);
     }
 
     #[test]
     fn part_one_solves_example_2() {
-        assert_eq!(solve_part_one(&load_example("day02-2")), 11);
+        assert_eq!(solve_part_one(&load_example("example-2")), 11);
     }
 
     #[test]
     fn part_one_solves_example_3() {
-        assert_eq!(solve_part_one(&load_example("day02-3")), 30);
+        assert_eq!(solve_part_one(&load_example("example-3")), 30);
     }
 
     #[test]
     fn part_one_solves_example_4() {
-        assert_eq!(solve_part_one(&load_example("day02-4")), 35);
+        assert_eq!(solve_part_one(&load_example("example-4")), 35);
     }
 
     #[test]
     fn part_two_solves_example() {
-        assert_eq!(solve_part_two(&load_example("day02-part2")), 32);
+        assert_eq!(solve_part_two(&load_example("example-part2")), 32);
     }
 
     #[test]
     fn part_two_solves_example_2() {
-        assert_eq!(solve_part_two(&load_example("day02-part2-2")), 33);
+        assert_eq!(solve_part_two(&load_example("example-part2-2")), 33);
     }
 
     #[test]
     fn part_two_solves_example_3() {
-        assert_eq!(solve_part_two(&load_example("day02-part2-3")), 55);
+        assert_eq!(solve_part_two(&load_example("example-part2-3")), 55);
     }
 
     #[test]
     fn part_two_solves_example_4() {
-        assert_eq!(solve_part_two(&load_example("day02-part2-4")), 103);
+        assert_eq!(solve_part_two(&load_example("example-part2-4")), 103);
     }
 }

@@ -1,8 +1,5 @@
 /target
-/inputs/*
-!/inputs/.gitkeep
 /.aoc-session
-/examples/*
-!/examples/.gitkeep
-/puzzles/*
-!/puzzles/.gitkeep
+/puzzles/*/input.txt
+/puzzles/*/puzzle.md
+/puzzles/*/examples/

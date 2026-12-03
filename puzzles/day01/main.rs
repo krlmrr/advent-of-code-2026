@@ -9,7 +9,7 @@ fn main() {
 }
 
 fn load_puzzle_input() -> String {
-    fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt")
+    fs::read_to_string("puzzles/day01/input.txt").expect("could not read puzzles/day01/input.txt")
 }
 
 fn count_ids(puzzle_input: &str) -> HashMap<&str, u64> {
@@ -52,7 +52,8 @@ mod day01_tests {
     use super::*;
 
     fn load_example() -> String {
-        fs::read_to_string("examples/day01.txt").expect("could not read examples/day01.txt")
+        fs::read_to_string("puzzles/day01/examples/example.txt")
+            .expect("could not read puzzles/day01/examples/example.txt")
     }
 
     #[test]

@@ -10,13 +10,13 @@ copy of part 1's text, and part 1's examples with tests that check their
 answers. Part 2 comes later, through the `part-two` skill.
 
 The user is learning Rust and writes every solution themselves. This skill
-never solves, summarizes or hints at the puzzle, and in `src/bin/dayNN.rs` it
-changes only the `#[cfg(test)] mod dayNN_tests` block.
+never solves, summarizes or hints at the puzzle, and in
+`puzzles/dayNN/main.rs` it changes only the `#[cfg(test)] mod dayNN_tests` block.
 
 ## Steps
 
 1. **Pick the day.** Use the number the user gave. Without one, take the
-   highest existing `src/bin/dayNN.rs` and add 1, or day 1 if there are
+   highest existing `puzzles/dayNN/main.rs` and add 1, or day 1 if there are
    none. Days run 1–25; past 25, say the event is over and stop.
 
 2. **Run the tool** from the project root:
@@ -25,26 +25,28 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    cargo new-day <N>
    ```
 
-   It creates `src/bin/dayNN.rs`, an empty `examples/dayNN.txt`, and tries to
-   download the input to `inputs/dayNN.txt`.
+   It creates the day's folder, `puzzles/dayNN/`, with `main.rs` and an empty
+   `examples/example.txt`, adds the day as a `[[bin]]` in `Cargo.toml`, and
+   tries to download the input to `puzzles/dayNN/input.txt`.
 
-   If it prints `src/bin/dayNN.rs already exists`, the day was started before.
+   If it prints `puzzles/dayNN/main.rs already exists`, the day was started
+   before.
    If `part_one_solves_example` already has a real answer (not `0`), part 1
    is set up: say so, point them at `/part-two` for part 2, and stop.
    Otherwise keep going: the steps below fill in only what's missing.
 
-3. **Make sure the input is there.** If `inputs/dayNN.txt` exists and is not
-   empty, move on.
+3. **Make sure the input is there.** If `puzzles/dayNN/input.txt` exists
+   and is not empty, move on.
 
    Otherwise ask the user to paste their puzzle input from
    `https://adventofcode.com/2026/day/<N>/input` and save it to
-   `inputs/dayNN.txt`. If the download failed, say why in one line: before
+   `puzzles/dayNN/input.txt`. If the download failed, say why in one line: before
    midnight Eastern the puzzle isn't unlocked yet, and otherwise the cookie has
    likely expired (`cargo setup` saves a fresh one).
 
 4. **Save the puzzle text.** Ask the user to paste part 1's text, from the
    `--- Day N: ... ---` heading down to the question at the end, and save it
-   to `puzzles/dayNN.md`. The folder is gitignored, like `inputs/` and
+   to `puzzles/dayNN/puzzle.md`. It's gitignored, like `input.txt` and
    `examples/`, because Advent of Code asks that puzzle text not be
    republished.
 
@@ -55,8 +57,9 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    save them without asking for confirmation. Several examples in the text
    are several examples. Ask only when you can't find an answer at all.
 
-   Save each example to its own file: `examples/dayNN.txt` for the first,
-   then `examples/dayNN-2.txt`, `examples/dayNN-3.txt`, and so on.
+   Save each example to its own file in `puzzles/dayNN/examples/`:
+   `example.txt` for the first, then `example-2.txt`, `example-3.txt`, and
+   so on.
 
 6. **Write one test per example** in the `dayNN_tests` block. The first fills
    in the existing `0`; later ones get a `_2`, `_3` suffix:
@@ -64,12 +67,12 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    ```rust
    #[test]
    fn part_one_solves_example() {
-       assert_eq!(solve_part_one(&load_example("day03")), 161);
+       assert_eq!(solve_part_one(&load_example("example")), 161);
    }
 
    #[test]
    fn part_one_solves_example_2() {
-       assert_eq!(solve_part_one(&load_example("day03-2")), 48);
+       assert_eq!(solve_part_one(&load_example("example-2")), 48);
    }
    ```
 
@@ -101,12 +104,13 @@ lines can be part of the puzzle.
 
 The one exception is the website's controls copied below a puzzle: lines
 like `To begin, get your puzzle input.`, `Answer:` and `You can also [Share]
-this puzzle.` Leave those out of `puzzles/dayNN.md`. Keep `Your puzzle answer
+this puzzle.` Leave those out of `puzzles/dayNN/puzzle.md`. Keep `Your puzzle answer
 was ...`: that's their own record.
 
 ## What this skill never changes
 
-- Anything in `src/bin/dayNN.rs` outside `mod dayNN_tests`: the solution is theirs.
+- Anything in `puzzles/dayNN/main.rs` outside `mod dayNN_tests`: the
+  solution is theirs.
 - An input or example file that already has content.
 - A puzzle file that already has content.
 

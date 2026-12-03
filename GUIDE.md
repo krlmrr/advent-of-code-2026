@@ -4,24 +4,22 @@
 
 ```
 advent-of-code-2026/
-├── src/bin/
-│   ├── day01.rs        ← your code for day 1
-│   └── day02.rs        ← your code for day 2, and so on
-├── inputs/
-│   ├── day01.txt       ← your puzzle input for day 1 (never committed)
-│   └── day02.txt
-├── examples/
-│   ├── day01.txt       ← the puzzle's example for day 1, for tests (never committed)
-│   └── day02.txt
 ├── puzzles/
-│   ├── day01.md        ← the puzzle text for day 1, to reread offline (never committed)
-│   └── day02.md
-├── tools/              ← helper commands (you never need to open this)
-├── Cargo.toml          ← project settings
-└── .aoc-session        ← your login cookie, made by `cargo setup` (never committed)
+│   ├── day01/              ← everything for day 1
+│   │   ├── main.rs         ← your code
+│   │   ├── input.txt       ← your puzzle input (never committed)
+│   │   ├── puzzle.md       ← the puzzle text, to reread offline (never committed)
+│   │   └── examples/       ← the puzzle's examples, for tests (never committed)
+│   │       └── example.txt
+│   └── day02/              ← and so on
+├── tools/                  ← helper commands (you never need to open this)
+├── Cargo.toml              ← project settings, and the list of days
+├── bacon.toml              ← tells bacon to watch puzzles/
+└── .aoc-session            ← your login cookie, made by `cargo setup` (never committed)
 ```
 
-That's it: **one file of code per day, plus its input and its example.**
+That's it: **one folder per day, holding its code, input, puzzle text and
+examples.** Only `main.rs` is committed.
 
 ## Running a Day
 
@@ -29,11 +27,13 @@ That's it: **one file of code per day, plus its input and its example.**
 cargo run --bin day01
 ```
 
-This compiles `src/bin/day01.rs` and runs it. That's standard Cargo: every file
-in `src/bin/` is a separate program, and `--bin day01` picks which one to run.
+This compiles `puzzles/day01/main.rs` and runs it. Each day is a separate
+program, listed as a `[[bin]]` in `Cargo.toml`, and `--bin day01` picks which
+one to run. (Cargo only finds programs on its own in `src/bin/`, so days
+outside it have to be listed. `cargo new-day` adds them for you.)
 
 Run it from the project folder, because that's where it looks for
-`inputs/day01.txt`.
+`puzzles/day01/input.txt`.
 
 ## A Day File, Top to Bottom
 
@@ -48,7 +48,7 @@ fn main() {
 }
 
 fn load_puzzle_input() -> String {
-    fs::read_to_string("inputs/day01.txt").expect("could not read inputs/day01.txt")
+    fs::read_to_string("puzzles/day01/input.txt").expect("could not read puzzles/day01/input.txt")
 }
 
 fn solve_part_one(_puzzle_input: &str) -> u64 {
@@ -66,7 +66,7 @@ Read it top to bottom:
 
 1. **`main`** is where every Rust program starts. It loads your puzzle input,
    gives it to `solve_part_one` and `solve_part_two`, and prints their answers.
-2. **`load_puzzle_input`** reads `inputs/day01.txt` and returns the whole file
+2. **`load_puzzle_input`** reads `puzzles/day01/input.txt` and returns the whole file
    as one `String`. If the file is missing, `.expect(...)` stops the program
    with that message. You don't need to change this function.
 3. **`solve_part_one` and `solve_part_two` are where you write your solution.**
@@ -121,9 +121,10 @@ fn solve_part_one(puzzle_input: &str) -> u64 {
 cargo new-day 2
 ```
 
-This creates `src/bin/day02.rs` (the same starter as above), creates an empty
-`examples/day02.txt` for the puzzle's example, and downloads your input to
-`inputs/day02.txt`. Then run it:
+This creates `puzzles/day02/` with `main.rs` (the same starter as above) and an
+empty `examples/example.txt` for the puzzle's example, adds `day02` to
+`Cargo.toml`, and downloads your input to `puzzles/day02/input.txt`. Then run
+it:
 
 ```sh
 cargo run --bin day02
@@ -131,10 +132,18 @@ cargo run --bin day02
 
 If you don't want to use the tool, do it by hand instead:
 
-1. Copy `src/bin/day01.rs` to `src/bin/day02.rs` and change `day01` to `day02`
-   in both places on the `read_to_string` line.
-2. Copy the input from `adventofcode.com/2026/day/2/input` into `inputs/day02.txt`.
-3. Paste the puzzle's example into a new file, `examples/day02.txt`.
+1. Copy `puzzles/day01/main.rs` to `puzzles/day02/main.rs` and change `day01`
+   to `day02` everywhere in it.
+2. Add it to the end of `Cargo.toml`:
+   ```toml
+   [[bin]]
+   name = "day02"
+   path = "puzzles/day02/main.rs"
+   ```
+3. Copy the input from `adventofcode.com/2026/day/2/input` into
+   `puzzles/day02/input.txt`.
+4. Paste the puzzle's example into a new file,
+   `puzzles/day02/examples/example.txt`.
 
 Puzzles unlock at midnight US Eastern time (11 PM Central). Before then,
 downloads fail.
@@ -182,7 +191,7 @@ the project folder. Git ignores that file, so it's never pushed to GitHub.
 cargo download 1
 ```
 
-It should print `Saved .../inputs/day01.txt`.
+It should print `Saved .../puzzles/day01/input.txt`.
 
 The cookie typically lasts about a month. If downloads start failing, copy a
 fresh one and run `cargo setup` again. Treat it like a password: anyone with it
@@ -193,7 +202,7 @@ can use your Advent of Code account.
 | Command | What it does |
 | --- | --- |
 | `cargo run --bin day01` | runs day 1 |
-| `cargo new-day 2` | creates day 2's file and downloads its input |
+| `cargo new-day 2` | creates day 2's folder and downloads its input |
 | `cargo download 2` | downloads day 2's input only |
 | `cargo setup` | saves your session cookie (one time) |
 | `cargo clippy` | suggests more idiomatic Rust (also runs on commits with code) |
@@ -265,13 +274,14 @@ Every puzzle includes a small example with its answer. Checking your code
 against it is the fastest way to find a bug, because it's small enough to work
 through by hand.
 
-1. Paste the example from the puzzle into `examples/day02.txt`, exactly as shown.
-2. At the bottom of `day02.rs`, change the `0` in the test to the example's
+1. Paste the example from the puzzle into `puzzles/day02/examples/example.txt`,
+   exactly as shown.
+2. At the bottom of `main.rs`, change the `0` in the test to the example's
    answer:
    ```rust
    #[test]
    fn part_one_solves_example() {
-       assert_eq!(solve_part_one(&load_example("day02")), 0);
+       assert_eq!(solve_part_one(&load_example("example")), 0);
    }
    ```
 3. Run:
@@ -279,8 +289,8 @@ through by hand.
    cargo test --bin day02
    ```
 
-- `load_example("day02")` works like `load_puzzle_input`, but reads
-  `examples/day02.txt`.
+- `load_example("example")` works like `load_puzzle_input`, but reads
+  `puzzles/day02/examples/example.txt`.
 - `#[cfg(test)]` means the whole block only exists when you run `cargo test`.
 - `use super::*` lets the tests see `solve_part_one` and `solve_part_two`.
 - Tests hide `println!` and `dbg!` output unless you add `-- --nocapture`:
@@ -289,10 +299,10 @@ through by hand.
   call `solve_part_two` with the part 2 example answer.
 
 Some puzzles give a different example for part 2. If yours does, save it as
-`examples/day02-part2.txt` and load it with `load_example("day02-part2")`.
+`examples/example-part2.txt` and load it with `load_example("example-part2")`.
 
 Some puzzles give several examples for one part. Save each in its own file
-(`examples/day02.txt`, `examples/day02-2.txt`, ...) and give each its own test
+(`examples/example.txt`, `examples/example-2.txt`, ...) and give each its own test
 (`part_one_solves_example`, `part_one_solves_example_2`, ...).
 
 In Claude Code, `/new-day` asks you for the examples and their answers and
@@ -323,7 +333,7 @@ rule.
 ## Saving Your Work
 
 ```sh
-git add src/bin/day01.rs
+git add puzzles/day01/main.rs Cargo.toml
 git commit -m "Day 1"
 git push
 ```

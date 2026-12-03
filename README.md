@@ -1,11 +1,11 @@
 # Advent of Code 2026
 
-My Advent of Code 2026 solutions, written while learning Rust. Each day is one
-file in `src/bin/`.
+My Advent of Code 2026 solutions, written while learning Rust. Each day has
+its own folder in `puzzles/`, with its code in `main.rs`.
 
 ```sh
 cargo setup              # one time: save your adventofcode.com session cookie
-cargo new-day 2          # create src/bin/day02.rs and download the input
+cargo new-day 2          # create puzzles/day02/ and download the input
 cargo run --bin day02    # run it
 ```
 

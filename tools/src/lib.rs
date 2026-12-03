@@ -14,22 +14,24 @@ pub fn session_path() -> PathBuf {
     project_root().join(".aoc-session")
 }
 
+pub fn day_dir(day: u8) -> PathBuf {
+    project_root().join("puzzles").join(format!("day{day:02}"))
+}
+
 pub fn input_path(day: u8) -> PathBuf {
-    project_root()
-        .join("inputs")
-        .join(format!("day{day:02}.txt"))
+    day_dir(day).join("input.txt")
 }
 
 pub fn example_path(day: u8) -> PathBuf {
-    project_root()
-        .join("examples")
-        .join(format!("day{day:02}.txt"))
+    day_dir(day).join("examples").join("example.txt")
 }
 
 pub fn day_path(day: u8) -> PathBuf {
-    project_root()
-        .join("src/bin")
-        .join(format!("day{day:02}.rs"))
+    day_dir(day).join("main.rs")
+}
+
+pub fn cargo_manifest_path() -> PathBuf {
+    project_root().join("Cargo.toml")
 }
 
 pub fn parse_day(argument: Option<String>) -> u8 {

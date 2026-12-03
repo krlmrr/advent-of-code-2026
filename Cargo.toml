@@ -10,3 +10,11 @@ members = ["tools"]
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
+
+[[bin]]
+name = "day01"
+path = "puzzles/day01/main.rs"
+
+[[bin]]
+name = "day02"
+path = "puzzles/day02/main.rs"
