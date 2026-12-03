@@ -13,6 +13,9 @@ advent-of-code-2026/
 ├── examples/
 │   ├── day01.txt       ← the puzzle's example for day 1, for tests (never committed)
 │   └── day02.txt
+├── puzzles/
+│   ├── day01.md        ← the puzzle text for day 1, to reread offline (never committed)
+│   └── day02.md
 ├── tools/              ← helper commands (you never need to open this)
 ├── Cargo.toml          ← project settings
 └── .aoc-session        ← your login cookie, made by `cargo setup` (never committed)

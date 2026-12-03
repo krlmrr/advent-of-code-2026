@@ -4,3 +4,5 @@
 /.aoc-session
 /examples/*
 !/examples/.gitkeep
+/puzzles/*
+!/puzzles/.gitkeep

@@ -13,8 +13,9 @@ smallest nudge that gets them moving again is the right size.
 
 1. **See where they are.** Read `src/bin/dayNN.rs` (the day they name, or the
    one changed in `git status`) and run `cargo test --bin dayNN`. If their
-   question needs the puzzle's rules, ask them to paste the part they're on;
-   don't fetch it.
+   question needs the puzzle's rules, read `puzzles/dayNN.md`. If it's
+   missing, ask them to paste the part they're on and save it there (the
+   folder is gitignored). Don't fetch it from the website.
 
 2. **Find the one thing blocking them**: a compiler error, a failing example,
    a wrong idea about the puzzle, or a Rust feature they haven't met yet.

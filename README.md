@@ -11,4 +11,4 @@ cargo run --bin day02    # run it
 
 New to the project? Read [GUIDE.md](GUIDE.md).
 
-Puzzle inputs, examples and the session cookie are gitignored.
+Puzzle inputs, examples, puzzle text and the session cookie are gitignored.

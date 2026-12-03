@@ -5,8 +5,9 @@ description: Use when the user wants to start a new Advent of Code day in this p
 
 # New Day
 
-Sets up an Advent of Code 2026 day: the day file, the puzzle input, and the
-puzzle's examples with tests that check their answers. Run again on a day
+Sets up an Advent of Code 2026 day: the day file, the puzzle input, a local
+copy of the puzzle text, and the puzzle's examples with tests that check
+their answers. Run again on a day
 that's already set up, it adds part 2's examples and tests.
 
 The user is learning Rust and writes every solution themselves. This skill
@@ -46,20 +47,24 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    - It has a real answer and there's no `part_two_solves_example`: collect
      **part 2** examples.
    - Both have real answers: the day's tests are done. Say so and skip to
-     step 7.
+     step 8.
 
-5. **Collect the examples.** Ask the user to paste the part's example(s) and
-   answer(s), then ask whether there are more. Puzzles often show several.
+5. **Save the puzzle text.** Ask the user to paste the part's puzzle text,
+   from the `--- Day N: ... ---` (or `--- Part Two ---`) heading down to the
+   question at the end. Save it to `puzzles/dayNN.md`: part 1 creates the
+   file, and part 2 is added at the end, after a blank line. The folder is
+   gitignored, like `inputs/` and `examples/`, because Advent of Code asks
+   that puzzle text not be republished.
 
-   They usually paste the puzzle's own text: a walkthrough ("suppose the robot
-   had a program of obbvb ... a total distance of 16") or a list ("program
-   roygbv would travel a total distance of 11"). Take each example's input
-   and answer straight from that text and save them without asking for
-   confirmation. Several examples in one paste are several examples. Ask only
-   when you can't find an answer at all.
+6. **Collect the examples** from that text. Puzzles show them as a
+   walkthrough ("suppose the robot had a program of obbvb ... a total
+   distance of 16") or a list ("program roygbv would travel a total distance
+   of 11"). Take each example's input and answer straight from the text and
+   save them without asking for confirmation. Several examples in the text
+   are several examples. Ask only when you can't find an answer at all.
 
-   For part 2, first ask whether it uses the same example(s) as part 1. If it
-   does, reuse those files and only ask for the new answers.
+   For part 2, if the text gives no new example input, it uses part 1's:
+   reuse those files with part 2's answers. Ask only if you can't tell.
 
    Save each new example to its own file:
 
@@ -69,7 +74,7 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    | second | `examples/dayNN-2.txt` | `examples/dayNN-part2-2.txt` |
    | third | `examples/dayNN-3.txt` | `examples/dayNN-part2-3.txt` |
 
-6. **Write one test per example** in the `dayNN_tests` block. The first test of a
+7. **Write one test per example** in the `dayNN_tests` block. The first test of a
    part fills in the existing `0` (or is added, for part 2); later ones get a
    `_2`, `_3` suffix:
 
@@ -105,8 +110,9 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
    tests are expected (the starter returns `0`), because the solution isn't
    written yet. Only a compile error in the tests block is yours to fix.
 
-7. **Report** in a few lines: what was created or already existed, whether
-   the input was downloaded or pasted, which examples and answers were saved,
+8. **Report** in a few lines: what was created or already existed, whether
+   the input was downloaded or pasted, that the puzzle text was saved, which
+   examples and answers were saved,
    and the next commands:
 
    ```sh
@@ -118,13 +124,21 @@ changes only the `#[cfg(test)] mod dayNN_tests` block.
 
 ## Pasted text
 
-Save inputs and examples exactly as pasted, ending with a single newline.
-Don't trim, reformat or "fix" any line: leading spaces and blank lines can be
-part of the puzzle.
+Save inputs, examples and puzzle text exactly as pasted, ending with a single
+newline. Don't trim, reformat or "fix" any line: leading spaces and blank
+lines can be part of the puzzle.
+
+The one exception is the website's controls copied below a puzzle: lines
+like `To begin, get your puzzle input.`, `Answer:` and `You can also [Share]
+this puzzle.` Leave those out of `puzzles/dayNN.md`. Keep `Your puzzle answer
+was ...`: that's their own record.
 
 ## What this skill never changes
 
 - Anything in `src/bin/dayNN.rs` outside `mod dayNN_tests`: the solution is theirs.
 - An input or example file that already has content.
+- A part already saved in `puzzles/dayNN.md`.
 
-The puzzle text is theirs to read first: don't fetch, open or describe it.
+The puzzle is theirs to work out: read the text they paste only to save it
+and find the examples. Don't fetch it from the website, and don't summarize
+or explain it.
